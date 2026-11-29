@@ -1,6 +1,7 @@
-{ config, pkgs, inputs, ... }:
+{ pkgs, inputs, ... }:
 
 {
+  imports = [ ../modules/vim.nix ];
   home = {
     stateVersion = "26.11";
     packages = with pkgs; [

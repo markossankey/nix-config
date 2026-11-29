@@ -1,9 +1,8 @@
-{ config, lib, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   imports = [
     /etc/nixos/hardware-configuration.nix
-    ./modules/vim.nix
   ];
 
   hardware.firmware = [

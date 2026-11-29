@@ -1,29 +1,56 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   programs.vim = {
     enable = true;
-    package = pkgs.vim.customize {
-      name = "vim";
-      vimrcConfig.customRC = ''
-        set nocompatible
-        syntax enable
-        filetype plugin indent on
+    packageConfigurable = pkgs.vim;
+    plugins = [ pkgs.vimPlugins.vim-lsp ];
 
-        " Display and navigation
-        set number
-        set showcmd
-        set laststatus=2
-        set scrolloff=4
-        set splitbelow splitright
+    settings = {
+      number = true;
+      relativenumber = true;
 
-        " Search is case-insensitive unless the pattern contains uppercase.
-        set incsearch hlsearch ignorecase smartcase
+      ignorecase = true;
+      smartcase = true;
 
-        " Default to two-space indentation; filetypes can override it.
-        set expandtab tabstop=2 shiftwidth=2 softtabstop=-1
-        set autoindent
-      '';
+      expandtab = true;
+      tabstop = 2;
+      shiftwidth = 2;
     };
+
+    extraConfig = ''
+      set nocompatible
+      syntax enable
+      filetype plugin indent on
+
+      " Display and navigation
+      set showcmd
+      set laststatus=2
+      set scrolloff=4
+      set splitbelow splitright
+
+      set incsearch hlsearch
+      set softtabstop=-1 autoindent
+
+      function! s:nix_lsp_buffer() abort
+        if &filetype !=# 'nix'
+          return
+        endif
+        setlocal omnifunc=lsp#complete
+        nmap <buffer> gd <plug>(lsp-definition)
+        nmap <buffer> K <plug>(lsp-hover)
+        nmap <buffer> gr <plug>(lsp-references)
+      endfunction
+
+      augroup nix_lsp
+        autocmd!
+        autocmd User lsp_setup call lsp#register_server({
+              \ 'name': 'nil',
+              \ 'cmd': {server_info -> ['${lib.getExe pkgs.nil}']},
+              \ 'allowlist': ['nix'],
+              \ })
+        autocmd User lsp_buffer_enabled call s:nix_lsp_buffer()
+      augroup END
+    '';
   };
 }
