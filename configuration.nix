@@ -1,7 +1,10 @@
 { config, lib, pkgs, ... }:
 
 {
-  imports = [ /etc/nixos/hardware-configuration.nix ];
+  imports = [
+    /etc/nixos/hardware-configuration.nix
+    ./modules/vim.nix
+  ];
 
   hardware.firmware = [
     (pkgs.stdenvNoCC.mkDerivation (final: {
@@ -34,10 +37,6 @@
     isNormalUser = true;
     extraGroups = ["wheel"];
   };
-
-  environment.systemPackages = [
-    pkgs.vim
-  ];
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
