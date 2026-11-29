@@ -41,6 +41,7 @@
 
   environment.systemPackages = [
     pkgs.bitwarden-cli
+    pkgs.jq
   ];
 
   system.stateVersion = "26.11";

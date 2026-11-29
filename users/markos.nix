@@ -8,7 +8,7 @@
       git
       inputs.pi-harness.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
-  };  
+  };
   programs.git = {
     enable = true;
     settings.user.email = "markossankey@icloud.com";
