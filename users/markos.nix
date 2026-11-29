@@ -1,10 +1,11 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   home = {
     stateVersion = "26.11";
     packages = with pkgs; [
       git
+      inputs.pi-harness.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };  
   programs.git = {

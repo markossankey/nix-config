@@ -9,6 +9,9 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    pi-harness = {
+      url = "github:earendil-works/pi/stable";
+    };
   };
 
   outputs = { self, nixpkgs, nixos-hardware, home-manager, ... }@inputs: {
@@ -23,6 +26,7 @@
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.users.markos = import ./users/markos.nix;
+          home-manager.extraSpecialArgs = { inherit inputs; };
         }
       ];
     };
