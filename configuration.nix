@@ -39,6 +39,10 @@
 
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+  environment.systemPackages = [
+    pkgs.bitwarden-cli
+  ];
+
   system.stateVersion = "26.11";
 }
 
