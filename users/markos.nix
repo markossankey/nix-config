@@ -4,6 +4,7 @@
   imports = [
     ../modules/vim.nix
     ../modules/quickshell
+    ../modules/whisper-dictation
   ];
 
   home = {
