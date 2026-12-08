@@ -19,6 +19,8 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.efi.efiSysMountPoint = "/boot";
+  # Try s2idle instead of deep suspend if the T2 Mac hangs on wake.
+  # boot.kernelParams = [ "mem_sleep_default=s2idle" ];
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
@@ -28,6 +30,14 @@
   services.displayManager.plasma-login-manager.enable = true;
   services.xserver.enable = true;
   services.upower.enable = true;
+
+  # Avoid automatic suspend while troubleshooting GPU resume; manual suspend still works.
+  services.logind.settings.Login = {
+    HandleLidSwitch = "ignore";
+    HandleLidSwitchExternalPower = "ignore";
+    HandleLidSwitchDocked = "ignore";
+    IdleAction = "ignore";
+  };
 
   programs.hyprland = {
     enable = true;
