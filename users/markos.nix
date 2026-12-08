@@ -1,7 +1,11 @@
 { pkgs, inputs, ... }:
 
 {
-  imports = [ ../modules/vim.nix ];
+  imports = [
+    ../modules/vim.nix
+    ../modules/quickshell
+  ];
+
   home = {
     stateVersion = "26.11";
     packages = with pkgs; [
@@ -9,9 +13,12 @@
       inputs.pi-harness.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };
+
   programs.git = {
     enable = true;
-    settings.user.email = "markossankey@icloud.com";
-    settings.user.name = "Markos Sankey";      
+    settings.user = {
+      email = "markossankey@icloud.com";
+      name = "Markos Sankey";
+    };
   };
 }
