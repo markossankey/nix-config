@@ -32,6 +32,12 @@
       set incsearch hlsearch
       set softtabstop=-1 autoindent
 
+      augroup tsx_highlighting
+        autocmd!
+        autocmd BufRead,BufNewFile *.tsx setfiletype typescriptreact
+        autocmd Syntax typescriptreact highlight! link tsxIntrinsicTagName Function
+      augroup END
+
       function! s:nix_lsp_buffer() abort
         if &filetype !=# 'nix'
           return
