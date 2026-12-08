@@ -38,6 +38,30 @@
         autocmd Syntax typescriptreact highlight! link tsxIntrinsicTagName Function
       augroup END
 
+      function! s:vite_autosave() abort
+        if !&modified || !&modifiable || &readonly || &buftype !=# ""
+          return
+        endif
+        let l:file = expand('%:p')
+        if l:file !~# '\.\%(tsx\?\|jsx\?\|css\|html\)$' || !filereadable(l:file)
+          return
+        endif
+
+        " Only write existing files inside a Vite project.
+        let l:search = escape(fnamemodify(l:file, ':h'), ' ,;') . ';'
+        for l:ext in ['ts', 'js', 'mts', 'mjs', 'cts', 'cjs']
+          if !empty(findfile('vite.config.' . l:ext, l:search))
+            silent update
+            return
+          endif
+        endfor
+      endfunction
+
+      augroup vite_autosave
+        autocmd!
+        autocmd InsertLeave,CursorHold,FocusLost * call s:vite_autosave()
+      augroup END
+
       function! s:nix_lsp_buffer() abort
         if &filetype !=# 'nix'
           return
