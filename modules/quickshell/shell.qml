@@ -3,6 +3,10 @@ import Quickshell
 import Quickshell.Services.UPower
 
 ShellRoot {
+    NetworkStats {
+        id: network
+    }
+
     SystemClock {
         id: clock
         precision: SystemClock.Minutes
@@ -21,6 +25,15 @@ ShellRoot {
             }
             implicitHeight: 32
             color: "#20242b"
+
+            Text {
+                anchors.left: parent.left
+                anchors.leftMargin: 12
+                anchors.verticalCenter: parent.verticalCenter
+                text: `↓ ${network.formatRate(network.receiveRate)}   ↑ ${network.formatRate(network.transmitRate)}`
+                color: "#f2f4f8"
+                font.pixelSize: 14
+            }
 
             Row {
                 anchors.right: parent.right

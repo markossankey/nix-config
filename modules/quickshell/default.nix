@@ -3,6 +3,7 @@
 {
   home.packages = [ pkgs.quickshell ];
   xdg.configFile."quickshell/shell.qml".source = ./shell.qml;
+  xdg.configFile."quickshell/NetworkStats.qml".source = ./NetworkStats.qml;
 
   systemd.user.services.quickshell = {
     Unit = {
