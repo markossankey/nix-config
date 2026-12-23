@@ -38,6 +38,9 @@
       };
     in
     {
-      nixosConfigurations.nixos = mkHost ./hosts/nixos;
+      nixosConfigurations = {
+        nixos = mkHost ./hosts/nixos;
+        t2-nixbook = mkHost ./hosts/nixos/apple-t2.nix;
+      };
     };
 }
