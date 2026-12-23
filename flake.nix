@@ -21,12 +21,12 @@
       home-manager,
       ...
     }@inputs:
-    {
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
+    let
+      mkHost = hostModule: nixpkgs.lib.nixosSystem {
+        specialArgs = { inherit nixos-hardware; };
         modules = [
           ./configuration.nix
-          nixos-hardware.nixosModules.apple-t2
+          hostModule
           home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
@@ -36,5 +36,8 @@
           }
         ];
       };
+    in
+    {
+      nixosConfigurations.nixos = mkHost ./hosts/nixos;
     };
 }

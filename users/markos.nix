@@ -3,6 +3,7 @@
 {
   imports = [
     ../modules/vim.nix
+    ../modules/neovim.nix
     ../modules/quickshell
     ../modules/whisper-dictation
   ];
@@ -11,6 +12,7 @@
     stateVersion = "26.11";
     packages = with pkgs; [
       git
+      zed-editor
       inputs.pi-harness.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
   };
