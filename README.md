@@ -24,6 +24,18 @@ default to UEFI systemd-boot with the EFI partition mounted at `/boot`. Check
 that this matches the other laptop before switching, and preserve the
 `system.stateVersion` from its existing installation if it differs.
 
+## GitHub SSH
+
+Home Manager starts a user SSH agent at login and tells OpenSSH to use
+`~/.ssh/github` for `github.com`. The key stays outside this repo and the Nix
+store. It is added to the agent on first use, so you don't need to run
+`ssh-add`. If the key has a passphrase, SSH prompts on first use after login
+or whenever the agent has restarted.
+
+After rebuilding, log out and back in, then test with `ssh -T git@github.com`.
+A successful test says you've authenticated, even though GitHub does not
+provide shell access. Use an SSH Git remote such as `git@github.com:OWNER/REPO.git`.
+
 ## Adding a device with different settings
 
 Create a module under `hosts/` and register it in `flake.nix` with `mkHost`.

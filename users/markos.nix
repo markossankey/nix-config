@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   imports = [
@@ -16,6 +16,20 @@
       zed-editor
       inputs.pi-harness.packages.${pkgs.stdenv.hostPlatform.system}.default
     ];
+  };
+
+  services.ssh-agent.enable = true;
+
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    settings."github.com" = {
+      User = "git";
+      IdentityFile = "~/.ssh/github";
+      IdentityAgent = "\${XDG_RUNTIME_DIR}/${config.services.ssh-agent.socket}";
+      IdentitiesOnly = true;
+      AddKeysToAgent = "yes";
+    };
   };
 
   programs.git = {
