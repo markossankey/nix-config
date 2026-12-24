@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  imports = [ ./modules/tailscale ];
+
   networking.networkmanager.enable = true;
 
   time.timeZone = "America/Chicago";
