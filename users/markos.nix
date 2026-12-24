@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ../modules/firefox
     ../modules/vim.nix
     ../modules/neovim.nix
     ../modules/quickshell
