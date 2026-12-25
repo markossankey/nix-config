@@ -3,6 +3,7 @@
 {
   imports = [
     ../modules/firefox
+    ../modules/hyprland
     ../modules/vim.nix
     ../modules/neovim.nix
     ../modules/quickshell
