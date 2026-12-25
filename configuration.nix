@@ -32,11 +32,8 @@
   environment.systemPackages = with pkgs; [
     bitwarden-cli
     jq
-    dunst
     hyprlock
-    hyprpaper
     kitty
-    way-displays
     waybar
     wofi
     wl-clipboard
